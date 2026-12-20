@@ -1,0 +1,30 @@
+@font-face { font-family: 'Hanken Grotesk'; src: url('../fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Fraunces'; src: url('../fonts/fraunces.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+:root { --bg: #FFFBF0; --card: #FFFFFF; --soft: #FBF3DE; --line: #EFE6CF; --line2: #DCCFAE; --ink: #232323; --body: #55524A; --mute: #7A745F; --acc: #FFB703; --acc-h: #F2AA00; --acc-t: #9A6A00; --ok: #2F7D4F; --bad: #B5412F; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.55 'Hanken Grotesk', system-ui, sans-serif; }
+h1, h2, h3 { margin: 0 0 8px; line-height: 1.12; font-family: 'Fraunces', Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-size: 30px; } h2 { font-size: 21px; } h3 { font-size: 17px; }
+p { margin: 0 0 10px; }
+a { color: var(--acc-t); text-underline-offset: 3px; }
+code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .88em; }
+.quiet { color: var(--body); }
+.mute { color: var(--mute); font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+.btn { font: inherit; font-weight: 650; color: var(--ink); background: var(--card); border: 1px solid var(--line2); border-radius: 8px; padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--ink); }
+.btn.primary { background: var(--acc); border-color: var(--acc); color: var(--ink); font-weight: 750; }
+.btn.primary:hover { background: var(--acc-h); }
+.btn.small { padding: 3px 10px; font-size: 14px; }
+.btn.danger { color: var(--bad); }
+.btn:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+input, select, textarea { font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line2); border-radius: 8px; padding: 7px 10px; width: 100%; }
+input[type=checkbox], input[type=radio] { width: auto; }
+input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px rgba(255, 183, 3, .3); }
+label { display: grid; gap: 4px; font-weight: 650; font-size: 14.5px; }
+.hint { font-weight: 400; color: var(--mute); font-size: 13.5px; }
+.error { color: var(--bad); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 650; z-index: 10; max-width: 90vw; }

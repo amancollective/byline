@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Byline</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <img src="../logo.svg" alt="Byline" class="logo" width="70" height="28">
+    <nav id="tabs" aria-label="Byline">
+      <a href="#write" data-tab="write">Write</a>
+      <a href="#week" data-tab="week">Your week</a>
+      <a href="#settings" data-tab="settings">Settings</a>
+    </nav>
+    <span class="top-note" id="who"></span>
+  </header>
+
+  <div id="demo-bar" class="demo-bar" hidden>This is a demo with made-up posts. Nothing is sent to LinkedIn or anywhere else. <a href="https://github.com/amancollective/byline#install-it">Run your own Byline</a> to post as you.</div>
+  <div id="notice" class="notice" hidden></div>
+
+  <main>
+    <section id="signin" class="card narrow" hidden>
+      <h1>Sign in to Byline</h1>
+      <form id="signin-form" class="form">
+        <label>Password <input id="password" type="password" autocomplete="current-password" required></label>
+        <p class="error" id="signin-error" hidden></p>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="offline" class="card narrow" hidden>
+      <h1>Byline isn't running</h1>
+      <p class="quiet">This page needs the Byline server. Start it with <code>npm start</code>, or <a href="#demo">try the demo</a>.</p>
+    </section>
+
+    <section id="write" class="tab" hidden>
+      <div class="layout">
+        <aside class="side">
+          <div class="card form">
+            <h2>Ideas</h2>
+            <form id="idea-form" class="form">
+              <textarea id="idea-text" rows="3" placeholder="A thought, a story from today, something a customer said"></textarea>
+              <input id="idea-link" type="url" placeholder="A link, if it's about one (optional)">
+              <div class="row"><button class="btn primary small" type="submit">Add idea</button><label class="btn small file-btn">Add a voice memo<input id="memo" type="file" accept="audio/*,.m4a"></label></div>
+            </form>
+          </div>
+          <ul id="ideas" class="ideas"></ul>
+        </aside>
+
+        <div class="main-col">
+          <div class="split">
+            <h1 id="write-title">Posts</h1>
+            <button id="new-post" class="btn" type="button">Write a post</button>
+          </div>
+          <div id="post-tabs" class="pills" role="tablist"></div>
+          <ul id="posts" class="posts"></ul>
+          <p class="mute" id="no-posts" hidden></p>
+
+          <div id="editor" class="card editor" hidden>
+            <div class="split">
+              <h2 id="ed-title">Draft</h2>
+              <span class="badge" id="ed-status"></span>
+            </div>
+            <div class="ed-grid">
+              <div class="form">
+                <textarea id="ed-text" rows="14" aria-label="The post"></textarea>
+                <p class="mute" id="ed-count"></p>
+                <div class="row" id="ed-rewrites"></div>
+                <p class="error" id="ed-error" hidden></p>
+                <div class="row">
+                  <button class="btn" type="button" id="ed-save">Save</button>
+                  <button class="btn small" type="button" id="ed-undo" hidden>Undo the rewrite</button>
+                  <button class="btn small danger" type="button" id="ed-remove">Remove</button>
+                  <button class="btn small" type="button" id="ed-close">Close</button>
+                </div>
+              </div>
+              <div class="preview-col">
+                <p class="label">How it looks on LinkedIn</p>
+                <div class="li-card">
+                  <div class="li-head"><span class="avatar" id="pv-avatar"></span><div><b id="pv-name"></b><br><span class="mute">Now · Public</span></div></div>
+                  <div class="li-text" id="pv-text"></div>
+                </div>
+                <div class="card steps" id="ed-steps"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="week" class="tab" hidden>
+      <div class="split">
+        <div>
+          <h1>Your week</h1>
+          <p class="quiet" id="week-lead"></p>
+        </div>
+      </div>
+      <div id="calendar" class="calendar"></div>
+      <div class="two">
+        <div class="card">
+          <h2>Posted</h2>
+          <ul id="posted" class="posted"></ul>
+        </div>
+        <div class="card">
+          <h2>The last six weeks</h2>
+          <div id="stats" class="stats"></div>
+          <p class="mute">Posts sent from Byline each week. For views and reactions, open each post on LinkedIn.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="tab" hidden>
+      <div class="two">
+        <div class="card form" id="li-card">
+          <h2>LinkedIn</h2>
+          <div id="li-status"></div>
+          <details id="li-setup">
+            <summary>Set up your LinkedIn app (about ten minutes, once)</summary>
+            <ol class="setup">
+              <li>Go to <b>linkedin.com/developers</b> and choose <b>Create app</b>. It needs a LinkedIn Page to belong to; your company's page is fine.</li>
+              <li>Under <b>Products</b>, add <b>Sign In with LinkedIn using OpenID Connect</b> and <b>Share on LinkedIn</b>.</li>
+              <li>Under <b>Auth</b>, add this redirect URL: <code id="redirect-uri"></code></li>
+              <li>Copy the <b>Client ID</b> and <b>Primary Client Secret</b> from the Auth tab into the boxes below, save, then choose <b>Connect LinkedIn</b>.</li>
+            </ol>
+          </details>
+          <form id="li-form" class="form">
+            <label>Client ID <input id="li-client" autocomplete="off"></label>
+            <label><span>Client secret <span class="saved" id="li-secret-saved" hidden>saved</span></span><input id="li-secret" type="password" autocomplete="off"></label>
+            <div class="row"><button class="btn" type="submit">Save</button><a class="btn primary" id="li-connect" href="../auth/linkedin/start">Connect LinkedIn</a><button class="btn small" type="button" id="li-disconnect" hidden>Disconnect</button></div>
+          </form>
+        </div>
+
+        <form id="when-form" class="card form">
+          <h2>When to post</h2>
+          <label>Time zone <select id="tz"></select></label>
+          <div><p class="label">Weekly slots</p><ul id="slots" class="slots"></ul><button class="btn small" type="button" id="add-slot">Add a slot</button></div>
+          <p class="mute">Byline posts only while it's running, so keep it on a server or a computer that stays on.</p>
+          <div class="row"><button class="btn primary" type="submit">Save</button></div>
+        </form>
+
+        <form id="voice-form" class="card form">
+          <h2>Your voice</h2>
+          <p class="quiet">Paste a few posts you've written that you liked. Byline drafts in the same style.</p>
+          <div id="samples" class="form"></div>
+          <button class="btn small" type="button" id="add-sample">Add another</button>
+          <label>Style notes <span class="hint">How you write, in a few lines. Byline can write these from your posts.</span><textarea id="style" rows="5"></textarea></label>
+          <div class="row"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" id="learn">Learn my style from these posts</button></div>
+        </form>
+
+        <form id="ai-form" class="card form">
+          <h2>Writing help</h2>
+          <p class="quiet">Optional. With your own OpenAI key, Byline drafts posts from ideas, rewrites them and turns voice memos into text. You pay OpenAI directly.</p>
+          <label><span>OpenAI key <span class="saved" id="openai-saved" hidden>saved</span></span><input id="openai-key" type="password" autocomplete="off"></label>
+          <label>Writing model <span class="hint">A chat model, such as gpt-4o-mini.</span><input id="write-model" placeholder="gpt-4o-mini"></label>
+          <label>Writing requests a month <input id="ai-limit" type="number" min="0" step="1"></label>
+          <p class="mute" id="ai-left"></p>
+          <div class="row"><button class="btn primary" type="submit">Save</button><button class="btn small" type="button" id="openai-remove" hidden>Remove the key</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

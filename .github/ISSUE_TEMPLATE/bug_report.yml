@@ -1,0 +1,34 @@
+name: Something's broken
+description: Byline isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Ideas and voice memos
+        - Drafts and rewriting
+        - Your style
+        - Approving and scheduling
+        - Connecting LinkedIn
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say what you did and what went wrong. If a post failed, copy the message Byline showed. Never paste your keys or LinkedIn tokens. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Render, Node 22 on a VPS, my own Mac
